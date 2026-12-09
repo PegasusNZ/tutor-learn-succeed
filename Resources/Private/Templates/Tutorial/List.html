@@ -1,0 +1,20 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+    <f:if condition="{tutorials -> f:count()}">
+        <f:then>
+            <ul class="tls-list">
+                <f:for each="{tutorials}" as="tutorial">
+                    <li>
+                        <f:link.action action="show" arguments="{tutorial: tutorial}" class="tls-list-name">{tutorial.name}</f:link.action>
+                        <f:render partial="Meta" arguments="{tutorial: tutorial}" />
+                    </li>
+                </f:for>
+            </ul>
+        </f:then>
+        <f:else>
+            <p><f:translate key="list.empty" extensionName="TutorLearnSucceed" /></p>
+        </f:else>
+    </f:if>
+</f:section>
+</html>

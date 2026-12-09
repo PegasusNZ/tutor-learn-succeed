@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+namespace PegasusMediaIt\TutorLearnSucceed\Domain\Model;
+
+use TYPO3\CMS\Extbase\Domain\Model\FileReference;
+use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
+
+class Lesson extends AbstractEntity
+{
+    protected string $title = '';
+    protected string $description = '';
+    protected string $keyPoint = '';
+    protected string $tip = '';
+    protected string $question = '';
+    protected string $answer1 = '';
+    protected string $answer2 = '';
+    protected string $answer3 = '';
+    protected int $correctAnswer = 1;
+
+    protected ?FileReference $image = null;
+    protected ?FileReference $media = null;
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
+    public function getKeyPoint(): string
+    {
+        return $this->keyPoint;
+    }
+
+    public function getTip(): string
+    {
+        return $this->tip;
+    }
+
+    public function getQuestion(): string
+    {
+        return $this->question;
+    }
+
+    public function getCorrectAnswer(): int
+    {
+        return $this->correctAnswer;
+    }
+
+    public function getImage(): ?FileReference
+    {
+        return $this->image;
+    }
+
+    public function getMedia(): ?FileReference
+    {
+        return $this->media;
+    }
+
+    /** Non-empty answers, keyed by their number (1-3). */
+    public function getAnswers(): array
+    {
+        return array_filter(
+            [1 => trim($this->answer1), 2 => trim($this->answer2), 3 => trim($this->answer3)],
+            static fn(string $answer): bool => $answer !== '',
+        );
+    }
+
+    /** A step asks a question only when the question and at least two answers are filled in. */
+    public function getAsksQuestion(): bool
+    {
+        return trim($this->question) !== '' && count($this->getAnswers()) >= 2;
+    }
+
+    public function getCorrectAnswerText(): string
+    {
+        return $this->getAnswers()[$this->correctAnswer] ?? '';
+    }
+}

@@ -1,0 +1,22 @@
+<T3DataStructure>
+    <sheets>
+        <sDEF>
+            <ROOT>
+                <sheetTitle>LLL:EXT:tutor_learn_succeed/Resources/Private/Language/locallang_db.xlf:plugin.tutorial</sheetTitle>
+                <type>array</type>
+                <el>
+                    <settings.tutorial>
+                        <label>LLL:EXT:tutor_learn_succeed/Resources/Private/Language/locallang_db.xlf:plugin.tutorial.settings.tutorial</label>
+                        <description>LLL:EXT:tutor_learn_succeed/Resources/Private/Language/locallang_db.xlf:plugin.tutorial.settings.tutorial.description</description>
+                        <config>
+                            <type>group</type>
+                            <allowed>tx_tutorlearnsucceed_domain_model_tutorial</allowed>
+                            <size>1</size>
+                            <maxitems>1</maxitems>
+                        </config>
+                    </settings.tutorial>
+                </el>
+            </ROOT>
+        </sDEF>
+    </sheets>
+</T3DataStructure>

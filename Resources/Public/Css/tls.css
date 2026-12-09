@@ -1,0 +1,32 @@
+.tls { --tls-accent: #2f6f8f; --tls-good: #1e7b3a; --tls-bad: #b3261e; max-width: 56rem; }
+.tls-meta { color: #555; font-size: .9em; display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .25rem 0 1rem; }
+.tls-topic { font-weight: 600; }
+.tls-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: .9em; }
+.tls-progress-bar { flex: 1; height: .4rem; background: #e3e8eb; border-radius: .2rem; overflow: hidden; }
+.tls-progress-bar span { display: block; height: 100%; width: 0; background: var(--tls-accent); transition: width .3s; }
+.tls-step, .tls-end { padding: 1.25rem; border: 1px solid #dde3e6; border-radius: .5rem; margin-bottom: 1rem; background: #fff; }
+.tls-media video, .tls-media iframe, .tls-image img { display: block; max-width: 100%; height: auto; border-radius: .35rem; }
+.tls-media iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; }
+.tls-media audio { width: 100%; }
+.tls-media, .tls-image { margin: 0 0 1rem; }
+.tls-keypoint, .tls-tip { padding: .6rem .8rem; border-left: 4px solid var(--tls-accent); background: #f1f6f8; }
+.tls-tip { border-left-color: #c48a00; background: #fdf7e8; }
+.tls-actions { margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center; }
+.tls-button { background: var(--tls-accent); color: #fff; border: 0; border-radius: .35rem; padding: .65rem 1.4rem; font: inherit; cursor: pointer; }
+.tls-button:hover, .tls-button:focus-visible { filter: brightness(1.1); }
+.tls-question-text { font-size: 1.1em; }
+.tls-answers { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.tls-answer { width: 100%; text-align: left; padding: .8rem 1rem; border: 2px solid #cfd8dc; border-radius: .4rem; background: #fff; font: inherit; cursor: pointer; }
+.tls-answer:hover, .tls-answer:focus-visible { border-color: var(--tls-accent); background: #f1f6f8; }
+.tls-score { font-size: 1.25em; font-weight: 600; }
+.tls-results { padding-left: 1.25rem; }
+.tls-results li { margin-bottom: .5rem; }
+.tls-results strong { margin-right: .25rem; }
+.tls-result-correct strong { color: var(--tls-good); }
+.tls-result-wrong strong { color: var(--tls-bad); }
+.tls-result-answer { display: block; color: #555; font-size: .9em; }
+.tls-pass { color: var(--tls-good); font-weight: 600; }
+.tls-fail { color: var(--tls-bad); font-weight: 600; }
+.tls-list { list-style: none; padding: 0; }
+.tls-list li { padding: .75rem 0; border-bottom: 1px solid #e3e8eb; }
+.tls-list-name { font-weight: 600; font-size: 1.1em; }

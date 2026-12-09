@@ -1,0 +1,8 @@
+plugin.tx_tutorlearnsucceed {
+    persistence.storagePid = {$tutorLearnSucceed.storagePid}
+    view {
+        templateRootPaths.0 = EXT:tutor_learn_succeed/Resources/Private/Templates/
+        partialRootPaths.0 = EXT:tutor_learn_succeed/Resources/Private/Partials/
+        layoutRootPaths.0 = EXT:tutor_learn_succeed/Resources/Private/Layouts/
+    }
+}

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:tutor_learn_succeed/Resources/Private/Language/locallang_db.xlf" date="2026-12-09T00:00:00Z" product-name="tutor_learn_succeed">
+		<header/>
+		<body>
+			<trans-unit id="plugin.tutorial" resname="plugin.tutorial">
+				<source>Tutorial slideshow</source>
+			</trans-unit>
+			<trans-unit id="plugin.tutorial.description" resname="plugin.tutorial.description">
+				<source>Shows a tutorial step by step, with optional questions and a score at the end.</source>
+			</trans-unit>
+			<trans-unit id="plugin.tutorial.settings.tutorial" resname="plugin.tutorial.settings.tutorial">
+				<source>Tutorial</source>
+			</trans-unit>
+			<trans-unit id="plugin.tutorial.settings.tutorial.description" resname="plugin.tutorial.settings.tutorial.description">
+				<source>Leave empty to list all tutorials in the records storage folder.</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial" resname="tx_tutorlearnsucceed_domain_model_tutorial">
+				<source>Tutorial</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.name" resname="tx_tutorlearnsucceed_domain_model_tutorial.name">
+				<source>Name</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.topic" resname="tx_tutorlearnsucceed_domain_model_tutorial.topic">
+				<source>Topic</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.duration" resname="tx_tutorlearnsucceed_domain_model_tutorial.duration">
+				<source>Duration</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.duration.description" resname="tx_tutorlearnsucceed_domain_model_tutorial.duration.description">
+				<source>Roughly how long the tutorial takes (hours:minutes).</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.palette.counts" resname="tx_tutorlearnsucceed_domain_model_tutorial.palette.counts">
+				<source>Steps and questions</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.steps" resname="tx_tutorlearnsucceed_domain_model_tutorial.steps">
+				<source>Steps</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.questions" resname="tx_tutorlearnsucceed_domain_model_tutorial.questions">
+				<source>Questions</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.auto" resname="tx_tutorlearnsucceed_domain_model_tutorial.auto">
+				<source>Counted automatically when you save.</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.correct" resname="tx_tutorlearnsucceed_domain_model_tutorial.correct">
+				<source>Correct answers to pass</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.correct.description" resname="tx_tutorlearnsucceed_domain_model_tutorial.correct.description">
+				<source>If fewer questions are answered correctly, the user is asked to start again. 0 = no target.</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.tab.lessons" resname="tx_tutorlearnsucceed_domain_model_tutorial.tab.lessons">
+				<source>Lessons</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.lessons" resname="tx_tutorlearnsucceed_domain_model_tutorial.lessons">
+				<source>Lessons (steps)</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.lessons.new" resname="tx_tutorlearnsucceed_domain_model_tutorial.lessons.new">
+				<source>Add lesson</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson" resname="tx_tutorlearnsucceed_domain_model_lesson">
+				<source>Lesson</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.title" resname="tx_tutorlearnsucceed_domain_model_lesson.title">
+				<source>Title</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.description" resname="tx_tutorlearnsucceed_domain_model_lesson.description">
+				<source>Description</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.key_point" resname="tx_tutorlearnsucceed_domain_model_lesson.key_point">
+				<source>Key point</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.tip" resname="tx_tutorlearnsucceed_domain_model_lesson.tip">
+				<source>Tip</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.tab.media" resname="tx_tutorlearnsucceed_domain_model_lesson.tab.media">
+				<source>Image, video or audio</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.image" resname="tx_tutorlearnsucceed_domain_model_lesson.image">
+				<source>Image</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.media" resname="tx_tutorlearnsucceed_domain_model_lesson.media">
+				<source>Video or audio</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.media.description" resname="tx_tutorlearnsucceed_domain_model_lesson.media.description">
+				<source>Upload an MP4, WebM, MP3 or WAV file, or add a YouTube or Vimeo link.</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.tab.question" resname="tx_tutorlearnsucceed_domain_model_lesson.tab.question">
+				<source>Question (optional)</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.question" resname="tx_tutorlearnsucceed_domain_model_lesson.question">
+				<source>Question</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.question.description" resname="tx_tutorlearnsucceed_domain_model_lesson.question.description">
+				<source>Optional. Shown after Continue, with the answers below. Needs at least two answers.</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.answer1" resname="tx_tutorlearnsucceed_domain_model_lesson.answer1">
+				<source>Answer 1</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.answer2" resname="tx_tutorlearnsucceed_domain_model_lesson.answer2">
+				<source>Answer 2</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.answer3" resname="tx_tutorlearnsucceed_domain_model_lesson.answer3">
+				<source>Answer 3</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.correct_answer" resname="tx_tutorlearnsucceed_domain_model_lesson.correct_answer">
+				<source>Correct answer</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

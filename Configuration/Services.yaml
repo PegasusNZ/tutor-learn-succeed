@@ -1,0 +1,11 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  PegasusMediaIt\TutorLearnSucceed\:
+    resource: '../Classes/*'
+
+  PegasusMediaIt\TutorLearnSucceed\Hooks\TutorialCountHook:
+    public: true

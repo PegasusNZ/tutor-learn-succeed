@@ -1,0 +1,144 @@
+/**
+ * Tutor-learn-succeed slideshow.
+ * Shows one step at a time; a step with a question shows its answers after Continue.
+ * At the end it lists each answer as correct or wrong and, below the target, asks the user to start again.
+ */
+(function () {
+  'use strict';
+
+  function format(text, values) {
+    return String(text).replace(/%(\d)\$s|%s/g, function (match, position) {
+      return position ? values[position - 1] : values.shift();
+    });
+  }
+
+  function stopMedia(element) {
+    element.querySelectorAll('video, audio').forEach(function (media) { media.pause(); });
+    element.querySelectorAll('iframe').forEach(function (frame) {
+      // Reloading an embedded YouTube/Vimeo player stops it.
+      var src = frame.getAttribute('src');
+      if (src) { frame.setAttribute('src', src); }
+    });
+  }
+
+  function init(root) {
+    var steps = Array.prototype.slice.call(root.querySelectorAll('.tls-step'));
+    var end = root.querySelector('.tls-end');
+    var progress = root.querySelector('.tls-progress');
+    var progressText = root.querySelector('.tls-progress-text');
+    var progressBar = root.querySelector('.tls-progress-bar span');
+    var target = parseInt(root.dataset.target || '0', 10);
+    var current = 0;
+    var answers = [];
+
+    if (!steps.length) { return; }
+    root.classList.add('tls-js');
+    progress.hidden = false;
+
+    function scrollToTop() {
+      var top = root.getBoundingClientRect().top;
+      if (top < 0) { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+
+    function show(index) {
+      steps.forEach(function (step, i) {
+        if (!step.hidden && i !== index) { stopMedia(step); }
+        step.hidden = i !== index;
+      });
+      end.hidden = true;
+      var step = steps[index];
+      step.querySelector('.tls-content').hidden = false;
+      var question = step.querySelector('.tls-question');
+      if (question) { question.hidden = true; }
+      current = index;
+      progressText.textContent = format(root.dataset.textStep, [index + 1, steps.length]);
+      progressBar.style.width = Math.round(index / steps.length * 100) + '%';
+      scrollToTop();
+    }
+
+    function next() {
+      if (current + 1 < steps.length) {
+        show(current + 1);
+      } else {
+        finish();
+      }
+    }
+
+    function finish() {
+      steps.forEach(function (step) { stopMedia(step); step.hidden = true; });
+      progressText.textContent = '';
+      progressBar.style.width = '100%';
+
+      var score = answers.filter(function (a) { return a.correct; }).length;
+      var list = end.querySelector('.tls-results');
+      list.innerHTML = '';
+      answers.forEach(function (a) {
+        var item = document.createElement('li');
+        item.className = a.correct ? 'tls-result-correct' : 'tls-result-wrong';
+        var mark = document.createElement('strong');
+        mark.textContent = a.correct ? root.dataset.textCorrect : root.dataset.textWrong;
+        var question = document.createElement('span');
+        question.className = 'tls-result-question';
+        question.textContent = a.question;
+        var chosen = document.createElement('span');
+        chosen.className = 'tls-result-answer';
+        chosen.textContent = a.answer;
+        item.append(mark, ' ', question, chosen);
+        list.appendChild(item);
+      });
+
+      var scoreText = end.querySelector('.tls-score');
+      scoreText.hidden = answers.length === 0;
+      scoreText.textContent = format(root.dataset.textScore, [score, answers.length]);
+
+      var passed = target <= 0 || score >= target;
+      end.querySelector('.tls-pass').hidden = !passed;
+      end.querySelector('.tls-fail').hidden = passed;
+      end.classList.toggle('tls-failed', !passed);
+      end.hidden = false;
+      scrollToTop();
+    }
+
+    root.addEventListener('click', function (event) {
+      var button = event.target.closest('button');
+      if (!button || !root.contains(button)) { return; }
+      var step = steps[current];
+
+      if (button.dataset.action === 'continue') {
+        var question = step.querySelector('.tls-question');
+        if (question && question.hidden) {
+          stopMedia(step);
+          step.querySelector('.tls-content').hidden = true;
+          question.hidden = false;
+          scrollToTop();
+          var first = question.querySelector('.tls-answer');
+          if (first) { first.focus({ preventScroll: true }); }
+        } else {
+          next();
+        }
+      } else if (button.dataset.answer) {
+        answers.push({
+          question: step.querySelector('.tls-question-text').textContent.trim(),
+          answer: button.textContent.trim(),
+          correct: button.dataset.answer === step.dataset.correct
+        });
+        next();
+      } else if (button.dataset.action === 'restart') {
+        answers = [];
+        show(0);
+      }
+    });
+
+    show(0);
+  }
+
+  function start() {
+    document.querySelectorAll('[data-tls]').forEach(init);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
+})();

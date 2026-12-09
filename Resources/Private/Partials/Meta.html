@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<p class="tls-meta">
+    <f:if condition="{tutorial.topic}"><span class="tls-topic">{tutorial.topic}</span></f:if>
+    <span>{tutorial.steps} <f:translate key="meta.steps" extensionName="TutorLearnSucceed" /></span>
+    <f:if condition="{tutorial.durationMinutes}"><span><f:translate key="meta.minutes" arguments="{0: tutorial.durationMinutes}" extensionName="TutorLearnSucceed" /></span></f:if>
+    <f:if condition="{tutorial.questions}"><span>{tutorial.questions} <f:translate key="meta.questions" extensionName="TutorLearnSucceed" /></span></f:if>
+</p>
+</html>

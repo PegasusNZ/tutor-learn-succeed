@@ -1,0 +1,11 @@
+categories:
+  tutorLearnSucceed:
+    label: 'Tutor-learn-succeed'
+
+settings:
+  tutorLearnSucceed.storagePid:
+    label: 'Tutorials folder (page UID)'
+    description: 'Folder holding the tutorials. Used when the plugin lists all tutorials.'
+    category: tutorLearnSucceed
+    type: int
+    default: 0

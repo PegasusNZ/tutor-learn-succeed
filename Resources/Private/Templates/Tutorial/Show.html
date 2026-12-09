@@ -1,0 +1,71 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Default" />
+<f:section name="main">
+<div class="tls-tutorial" data-tls
+     data-target="{tutorial.target}"
+     data-text-score="{f:translate(key: 'end.score', extensionName: 'TutorLearnSucceed')}"
+     data-text-correct="{f:translate(key: 'end.correct', extensionName: 'TutorLearnSucceed')}"
+     data-text-wrong="{f:translate(key: 'end.wrong', extensionName: 'TutorLearnSucceed')}"
+     data-text-step="{f:translate(key: 'progress.step', extensionName: 'TutorLearnSucceed')}">
+    <header class="tls-header">
+        <h2 class="tls-name">{tutorial.name}</h2>
+        <f:render partial="Meta" arguments="{tutorial: tutorial}" />
+        <div class="tls-progress" hidden>
+            <span class="tls-progress-text"></span>
+            <span class="tls-progress-bar"><span></span></span>
+        </div>
+    </header>
+
+    <f:for each="{tutorial.lessons}" as="lesson" iteration="i">
+        <section class="tls-step" data-step="{i.cycle}" data-correct="{f:if(condition: lesson.asksQuestion, then: lesson.correctAnswer, else: 0)}">
+            <div class="tls-content">
+                <h3 class="tls-title">{lesson.title}</h3>
+                <f:if condition="{lesson.media}">
+                    <div class="tls-media"><f:media file="{lesson.media}" width="800" additionalConfig="{controls: 1}" /></div>
+                </f:if>
+                <f:if condition="{lesson.image}">
+                    <figure class="tls-image"><f:image image="{lesson.image}" maxWidth="900" /></figure>
+                </f:if>
+                <f:if condition="{lesson.description}">
+                    <div class="tls-description"><f:format.html>{lesson.description}</f:format.html></div>
+                </f:if>
+                <f:if condition="{lesson.keyPoint}">
+                    <p class="tls-keypoint"><strong><f:translate key="step.keyPoint" extensionName="TutorLearnSucceed" /></strong> {lesson.keyPoint}</p>
+                </f:if>
+                <f:if condition="{lesson.tip}">
+                    <p class="tls-tip"><strong><f:translate key="step.tip" extensionName="TutorLearnSucceed" /></strong> <f:format.nl2br>{lesson.tip}</f:format.nl2br></p>
+                </f:if>
+                <p class="tls-actions">
+                    <button type="button" class="tls-button" data-action="continue"><f:translate key="step.continue" extensionName="TutorLearnSucceed" /></button>
+                </p>
+            </div>
+            <f:if condition="{lesson.asksQuestion}">
+                <div class="tls-question" hidden>
+                    <h3 class="tls-title">{lesson.title}</h3>
+                    <p class="tls-question-text"><f:format.nl2br>{lesson.question}</f:format.nl2br></p>
+                    <ol class="tls-answers">
+                        <f:for each="{lesson.answers}" as="answer" key="number">
+                            <li><button type="button" class="tls-answer" data-answer="{number}">{answer}</button></li>
+                        </f:for>
+                    </ol>
+                </div>
+            </f:if>
+        </section>
+    </f:for>
+
+    <section class="tls-end" hidden>
+        <h3><f:translate key="end.title" extensionName="TutorLearnSucceed" /></h3>
+        <p class="tls-score"></p>
+        <ol class="tls-results"></ol>
+        <p class="tls-pass" hidden><f:translate key="end.pass" extensionName="TutorLearnSucceed" /></p>
+        <p class="tls-fail" hidden><f:translate key="end.fail" arguments="{0: tutorial.target}" extensionName="TutorLearnSucceed" /></p>
+        <p class="tls-actions">
+            <button type="button" class="tls-button" data-action="restart"><f:translate key="end.restart" extensionName="TutorLearnSucceed" /></button>
+            <f:if condition="{fromList}">
+                <f:link.action action="list" class="tls-link"><f:translate key="end.back" extensionName="TutorLearnSucceed" /></f:link.action>
+            </f:if>
+        </p>
+    </section>
+</div>
+</f:section>
+</html>
