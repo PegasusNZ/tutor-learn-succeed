@@ -1,6 +1,6 @@
 # Tutor-learn-succeed (`tutor_learn_succeed`)
 
-TYPO3 14 extension for step-by-step tutorials. Each step (lesson) can show text, an image, a video or audio file
+TYPO3 13.4 and 14 extension for step-by-step tutorials. Each step (lesson) can show text, an image, a video or audio file
 (or a YouTube/Vimeo link), a key point and a tip. A step can also ask an optional multiple-choice question with
 up to three answers. At the end the user sees which answers were correct or wrong; if the score is below the
 tutorial's target they are asked to start again.

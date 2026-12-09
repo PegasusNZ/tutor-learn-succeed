@@ -18,4 +18,6 @@ ExtensionUtility::configurePlugin(
     'Tutorial',
     [TutorialController::class => 'show,list'],
     [],
+    // Needed for TYPO3 13, where the default is the old "list_type" plugin.
+    ExtensionUtility::PLUGIN_TYPE_CONTENT_ELEMENT,
 );
