@@ -51,6 +51,9 @@
 			<trans-unit id="end.back" resname="end.back">
 				<source>Back to all tutorials</source>
 			</trans-unit>
+			<trans-unit id="step.back" resname="step.back">
+				<source>Back</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

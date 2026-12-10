@@ -36,6 +36,7 @@
                     <p class="tls-tip"><strong><f:translate key="step.tip" extensionName="TutorLearnSucceed" /></strong> <f:format.nl2br>{lesson.tip}</f:format.nl2br></p>
                 </f:if>
                 <p class="tls-actions">
+                    <f:if condition="{i.isFirst}"><f:else><button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button></f:else></f:if>
                     <button type="button" class="tls-button" data-action="continue"><f:translate key="step.continue" extensionName="TutorLearnSucceed" /></button>
                 </p>
             </div>
@@ -48,6 +49,9 @@
                             <li><button type="button" class="tls-answer" data-answer="{number}">{answer}</button></li>
                         </f:for>
                     </ol>
+                    <p class="tls-actions">
+                        <button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button>
+                    </p>
                 </div>
             </f:if>
         </section>
@@ -55,6 +59,9 @@
 
     <section class="tls-end" hidden>
         <h3><f:translate key="end.title" extensionName="TutorLearnSucceed" /></h3>
+        <f:if condition="{tutorial.closingText}">
+            <div class="tls-closing"><f:format.html>{tutorial.closingText}</f:format.html></div>
+        </f:if>
         <p class="tls-score"></p>
         <ol class="tls-results"></ol>
         <p class="tls-pass" hidden><f:translate key="end.pass" extensionName="TutorLearnSucceed" /></p>

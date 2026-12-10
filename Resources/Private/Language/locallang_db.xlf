@@ -105,6 +105,15 @@
 			<trans-unit id="tx_tutorlearnsucceed_domain_model_lesson.correct_answer" resname="tx_tutorlearnsucceed_domain_model_lesson.correct_answer">
 				<source>Correct answer</source>
 			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.tab.closing" resname="tx_tutorlearnsucceed_domain_model_tutorial.tab.closing">
+				<source>Closing text</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.closing_text" resname="tx_tutorlearnsucceed_domain_model_tutorial.closing_text">
+				<source>Closing text</source>
+			</trans-unit>
+			<trans-unit id="tx_tutorlearnsucceed_domain_model_tutorial.closing_text.description" resname="tx_tutorlearnsucceed_domain_model_tutorial.closing_text.description">
+				<source>Shown at the end of the tutorial, e.g. "You may feel taller... I hope you enjoy this exercise."</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

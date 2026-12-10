@@ -13,6 +13,8 @@
 .tls-tip { border-left-color: #c48a00; background: #fdf7e8; }
 .tls-actions { margin-top: 1.25rem; display: flex; gap: 1rem; align-items: center; }
 .tls-button { background: var(--tls-accent); color: #fff; border: 0; border-radius: .35rem; padding: .65rem 1.4rem; font: inherit; cursor: pointer; }
+.tls-button-secondary { background: #fff; color: var(--tls-accent); border: 2px solid var(--tls-accent); padding: calc(.65rem - 2px) calc(1.4rem - 2px); }
+.tls-closing { padding: .8rem 1rem; background: #f1f6f8; border-radius: .4rem; margin-bottom: 1rem; }
 .tls-button:hover, .tls-button:focus-visible { filter: brightness(1.1); }
 .tls-question-text { font-size: 1.1em; }
 .tls-answers { list-style: none; padding: 0; display: grid; gap: .6rem; }

@@ -17,6 +17,8 @@ class Tutorial extends AbstractEntity
     protected int $questions = 0;
     /** Correct answers needed to pass; 0 means no target. */
     protected int $correct = 0;
+    /** Shown on the end screen, e.g. what the user has achieved. */
+    protected string $closingText = '';
 
     /** @var ObjectStorage<Lesson> */
     protected ObjectStorage $lessons;
@@ -75,6 +77,11 @@ class Tutorial extends AbstractEntity
     public function getTarget(): int
     {
         return min($this->correct, $this->getQuestions());
+    }
+
+    public function getClosingText(): string
+    {
+        return $this->closingText;
     }
 
     /** @return ObjectStorage<Lesson> */

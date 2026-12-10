@@ -1,6 +1,7 @@
 /**
  * Tutor-learn-succeed slideshow.
  * Shows one step at a time; a step with a question shows its answers after Continue.
+ * Back returns from a question to its lesson, or from a lesson to the previous step.
  * At the end it lists each answer as correct or wrong and, below the target, asks the user to start again.
  */
 (function () {
@@ -29,7 +30,8 @@
     var progressBar = root.querySelector('.tls-progress-bar span');
     var target = parseInt(root.dataset.target || '0', 10);
     var current = 0;
-    var answers = [];
+    // Answers keyed by step number, so going back and answering again replaces the old answer.
+    var answers = {};
 
     if (!steps.length) { return; }
     root.classList.add('tls-js');
@@ -69,10 +71,11 @@
       progressText.textContent = '';
       progressBar.style.width = '100%';
 
-      var score = answers.filter(function (a) { return a.correct; }).length;
+      var given = steps.map(function (step, i) { return answers[i]; }).filter(Boolean);
+      var score = given.filter(function (a) { return a.correct; }).length;
       var list = end.querySelector('.tls-results');
       list.innerHTML = '';
-      answers.forEach(function (a) {
+      given.forEach(function (a) {
         var item = document.createElement('li');
         item.className = a.correct ? 'tls-result-correct' : 'tls-result-wrong';
         var mark = document.createElement('strong');
@@ -88,8 +91,8 @@
       });
 
       var scoreText = end.querySelector('.tls-score');
-      scoreText.hidden = answers.length === 0;
-      scoreText.textContent = format(root.dataset.textScore, [score, answers.length]);
+      scoreText.hidden = given.length === 0;
+      scoreText.textContent = format(root.dataset.textScore, [score, given.length]);
 
       var passed = target <= 0 || score >= target;
       end.querySelector('.tls-pass').hidden = !passed;
@@ -116,15 +119,25 @@
         } else {
           next();
         }
+      } else if (button.dataset.action === 'back') {
+        var open = step.querySelector('.tls-question');
+        if (open && !open.hidden) {
+          // From a question back to the lesson it belongs to.
+          open.hidden = true;
+          step.querySelector('.tls-content').hidden = false;
+          scrollToTop();
+        } else if (current > 0) {
+          show(current - 1);
+        }
       } else if (button.dataset.answer) {
-        answers.push({
+        answers[current] = {
           question: step.querySelector('.tls-question-text').textContent.trim(),
           answer: button.textContent.trim(),
           correct: button.dataset.answer === step.dataset.correct
-        });
+        };
         next();
       } else if (button.dataset.action === 'restart') {
-        answers = [];
+        answers = {};
         show(0);
       }
     });

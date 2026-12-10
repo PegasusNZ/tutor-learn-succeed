@@ -10,12 +10,15 @@ Separate from Book-Treat-Record, so it can later be offered to patients as a ser
 ## Records
 
 **Tutorial**: Name, Topic, Duration, Steps (auto counted), Questions (auto counted), Correct answers to pass,
+Closing text (shown on the end screen),
 and an inline list of Lessons.
 
 **Lesson**: Title, Description (rich text), Key point, Tip, Image, Video or audio, Question, Answer 1-3,
 Correct answer. A lesson counts as a question when it has a question and at least two answers.
 
 ## Install (Composer path repository)
+
+After updating, run `vendor/bin/typo3 extension:setup` so new fields are added to the database.
 
 1. Copy this folder next to your other local packages and add it as a path repository, then:
    `composer require pegasus-media-it/tutor-learn-succeed:@dev`
