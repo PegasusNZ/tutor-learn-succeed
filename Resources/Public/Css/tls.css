@@ -42,6 +42,17 @@
 .tls .tls-align-left { text-align: left; }
 .tls .tls-align-center { text-align: center; }
 .tls .tls-align-right { text-align: right; }
+.tls-toolbar { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
+.tls-fullscreen-toggle { display: inline-flex; align-items: center; gap: .4rem; background: none; border: 1px solid #cfd8dc; border-radius: 2rem; padding: .35rem .8rem; font: inherit; font-size: .85em; color: var(--tls-accent); cursor: pointer; }
+.tls-fullscreen-toggle:hover, .tls-fullscreen-toggle:focus-visible { border-color: var(--tls-accent); background: #f1f6f8; }
+.tls-fullscreen-toggle[hidden] { display: none; }
+.tls-icon { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.tls-icon-exit, .tls-is-fullscreen .tls-icon-enter { display: none; }
+.tls-is-fullscreen .tls-icon-exit { display: inline; }
+.tls-tutorial:fullscreen { background: #fff; overflow: auto; padding: 1.5rem max(1.5rem, calc((100vw - 72rem) / 2)); container-type: inline-size; }
+.tls-tutorial:-webkit-full-screen { background: #fff; overflow: auto; padding: 1.5rem max(1.5rem, calc((100vw - 72rem) / 2)); container-type: inline-size; }
+.tls-tutorial.tls-fullscreen { position: fixed; inset: 0; z-index: 10000; background: #fff; overflow: auto; padding: 1rem max(1rem, calc((100vw - 72rem) / 2)); container-type: inline-size; }
+html.tls-noscroll { overflow: hidden; }
 .tls-list { list-style: none; padding: 0; }
 .tls-list li { padding: .75rem 0; border-bottom: 1px solid #e3e8eb; }
 .tls-list-name { font-weight: 600; font-size: 1.1em; }

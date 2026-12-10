@@ -78,6 +78,12 @@
 			<trans-unit id="intro.start" resname="intro.start">
 				<source>Start</source>
 			</trans-unit>
+			<trans-unit id="fullscreen.enter" resname="fullscreen.enter">
+				<source>Full screen</source>
+			</trans-unit>
+			<trans-unit id="fullscreen.exit" resname="fullscreen.exit">
+				<source>Exit full screen</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

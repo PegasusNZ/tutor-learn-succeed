@@ -7,6 +7,14 @@
      data-text-correct="{f:translate(key: 'end.correct', extensionName: 'TutorLearnSucceed')}"
      data-text-wrong="{f:translate(key: 'end.wrong', extensionName: 'TutorLearnSucceed')}"
      data-text-step="{f:translate(key: 'progress.step', extensionName: 'TutorLearnSucceed')}">
+    <div class="tls-toolbar">
+        <button type="button" class="tls-fullscreen-toggle" data-action="fullscreen" hidden
+                data-text-enter="{f:translate(key: 'fullscreen.enter', extensionName: 'TutorLearnSucceed')}"
+                data-text-exit="{f:translate(key: 'fullscreen.exit', extensionName: 'TutorLearnSucceed')}">
+            <svg class="tls-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="tls-icon-enter" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="tls-icon-exit" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+            <span class="tls-fullscreen-label"><f:translate key="fullscreen.enter" extensionName="TutorLearnSucceed" /></span>
+        </button>
+    </div>
     <header class="tls-header">
         <f:if condition="{heading.hideName}"><f:else><f:render partial="Heading" arguments="{level: heading.level, class: 'tls-name {heading.align} {heading.class}', text: tutorial.name}" /></f:else></f:if>
         <div class="tls-progress" hidden>

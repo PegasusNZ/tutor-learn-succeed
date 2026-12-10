@@ -116,9 +116,44 @@
       scrollToTop();
     }
 
+    // Full screen: the browser's own full-screen mode where it exists (not on iPhone),
+    // otherwise the tutorial is stretched over the whole window.
+    var fullscreenButton = root.querySelector('[data-action=fullscreen]');
+    var nativeFullscreen = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+    function fullscreenElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
+    function isFullscreen() { return fullscreenElement() === root || root.classList.contains('tls-fullscreen'); }
+    function updateFullscreenButton() {
+      var on = isFullscreen();
+      root.classList.toggle('tls-is-fullscreen', on);
+      fullscreenButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fullscreenButton.querySelector('.tls-fullscreen-label').textContent = on ? fullscreenButton.dataset.textExit : fullscreenButton.dataset.textEnter;
+    }
+    function toggleFullscreen() {
+      if (nativeFullscreen) {
+        if (fullscreenElement() === root) {
+          (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+        } else {
+          (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+        }
+      } else {
+        root.classList.toggle('tls-fullscreen');
+        document.documentElement.classList.toggle('tls-noscroll', root.classList.contains('tls-fullscreen'));
+        updateFullscreenButton();
+      }
+    }
+    if (fullscreenButton) {
+      fullscreenButton.hidden = false;
+      document.addEventListener('fullscreenchange', updateFullscreenButton);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && root.classList.contains('tls-fullscreen')) { toggleFullscreen(); }
+      });
+    }
+
     root.addEventListener('click', function (event) {
       var button = event.target.closest('button');
       if (!button || !root.contains(button)) { return; }
+      if (button.dataset.action === 'fullscreen') { toggleFullscreen(); return; }
       var step = steps[current];
 
       if (button.dataset.action === 'start') {
