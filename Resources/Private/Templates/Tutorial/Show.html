@@ -9,12 +9,37 @@
      data-text-step="{f:translate(key: 'progress.step', extensionName: 'TutorLearnSucceed')}">
     <header class="tls-header">
         <h2 class="tls-name">{tutorial.name}</h2>
-        <f:render partial="Meta" arguments="{tutorial: tutorial}" />
         <div class="tls-progress" hidden>
             <span class="tls-progress-text"></span>
             <span class="tls-progress-bar"><span></span></span>
         </div>
     </header>
+
+    <section class="tls-intro">
+        <f:if condition="{tutorial.topic}"><p class="tls-intro-topic">{tutorial.topic}</p></f:if>
+        <h3 class="tls-intro-name">{tutorial.name}</h3>
+        <dl class="tls-facts">
+            <f:if condition="{tutorial.durationMinutes}">
+                <div><dt><f:translate key="intro.duration" extensionName="TutorLearnSucceed" /></dt><dd><f:translate key="meta.minutes" arguments="{0: tutorial.durationMinutes}" extensionName="TutorLearnSucceed" /></dd></div>
+            </f:if>
+            <div><dt><f:translate key="intro.steps" extensionName="TutorLearnSucceed" /></dt><dd>{tutorial.steps}</dd></div>
+            <f:if condition="{tutorial.questions}">
+                <div><dt><f:translate key="intro.questions" extensionName="TutorLearnSucceed" /></dt><dd>{tutorial.questions}</dd></div>
+                <f:if condition="{tutorial.target}">
+                    <div><dt><f:translate key="intro.target" extensionName="TutorLearnSucceed" /></dt><dd><f:translate key="intro.target.value" arguments="{0: tutorial.target, 1: tutorial.questions}" extensionName="TutorLearnSucceed" /></dd></div>
+                </f:if>
+            </f:if>
+        </dl>
+        <p class="tls-intro-help">
+            <f:if condition="{tutorial.questions}">
+                <f:then><f:translate key="intro.help.questions" extensionName="TutorLearnSucceed" /></f:then>
+                <f:else><f:translate key="intro.help" extensionName="TutorLearnSucceed" /></f:else>
+            </f:if>
+        </p>
+        <p class="tls-intro-start">
+            <button type="button" class="tls-button tls-button-start" data-action="start"><f:translate key="intro.start" extensionName="TutorLearnSucceed" /></button>
+        </p>
+    </section>
 
     <f:for each="{tutorial.lessons}" as="lesson" iteration="i">
         <section class="tls-step" data-step="{i.cycle}" data-correct="{f:if(condition: lesson.asksQuestion, then: lesson.correctAnswer, else: 0)}">
@@ -36,7 +61,7 @@
                     <p class="tls-tip"><strong><f:translate key="step.tip" extensionName="TutorLearnSucceed" /></strong> <f:format.nl2br>{lesson.tip}</f:format.nl2br></p>
                 </f:if>
                 <p class="tls-actions">
-                    <f:if condition="{i.isFirst}"><f:else><button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button></f:else></f:if>
+                    <button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button>
                     <button type="button" class="tls-button" data-action="continue"><f:translate key="step.continue" extensionName="TutorLearnSucceed" /></button>
                 </p>
             </div>

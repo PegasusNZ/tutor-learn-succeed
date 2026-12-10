@@ -54,6 +54,30 @@
 			<trans-unit id="step.back" resname="step.back">
 				<source>Back</source>
 			</trans-unit>
+			<trans-unit id="intro.duration" resname="intro.duration">
+				<source>Duration</source>
+			</trans-unit>
+			<trans-unit id="intro.steps" resname="intro.steps">
+				<source>Steps</source>
+			</trans-unit>
+			<trans-unit id="intro.questions" resname="intro.questions">
+				<source>Questions</source>
+			</trans-unit>
+			<trans-unit id="intro.target" resname="intro.target">
+				<source>To pass</source>
+			</trans-unit>
+			<trans-unit id="intro.target.value" resname="intro.target.value">
+				<source>%1$s of %2$s correct</source>
+			</trans-unit>
+			<trans-unit id="intro.help" resname="intro.help">
+				<source>Work through each step at your own pace and press Continue when you are ready to move on.</source>
+			</trans-unit>
+			<trans-unit id="intro.help.questions" resname="intro.help.questions">
+				<source>Work through each step at your own pace. Some steps end with a short question; your score is shown at the end.</source>
+			</trans-unit>
+			<trans-unit id="intro.start" resname="intro.start">
+				<source>Start</source>
+			</trans-unit>
 		</body>
 	</file>
 </xliff>

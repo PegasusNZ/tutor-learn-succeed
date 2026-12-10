@@ -1,7 +1,8 @@
 /**
  * Tutor-learn-succeed slideshow.
  * Shows one step at a time; a step with a question shows its answers after Continue.
- * Back returns from a question to its lesson, or from a lesson to the previous step.
+ * An intro card with the tutorial's details and a Start button comes first.
+ * Back returns from a question to its lesson, from a lesson to the previous step, and from step 1 to the intro.
  * At the end it lists each answer as correct or wrong and, below the target, asks the user to start again.
  */
 (function () {
@@ -25,6 +26,8 @@
   function init(root) {
     var steps = Array.prototype.slice.call(root.querySelectorAll('.tls-step'));
     var end = root.querySelector('.tls-end');
+    var intro = root.querySelector('.tls-intro');
+    var header = root.querySelector('.tls-header');
     var progress = root.querySelector('.tls-progress');
     var progressText = root.querySelector('.tls-progress-text');
     var progressBar = root.querySelector('.tls-progress-bar span');
@@ -35,14 +38,25 @@
 
     if (!steps.length) { return; }
     root.classList.add('tls-js');
-    progress.hidden = false;
 
     function scrollToTop() {
       var top = root.getBoundingClientRect().top;
       if (top < 0) { root.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }
 
+    function showIntro() {
+      steps.forEach(function (step) { stopMedia(step); step.hidden = true; });
+      end.hidden = true;
+      header.hidden = true;
+      progress.hidden = true;
+      intro.hidden = false;
+      scrollToTop();
+    }
+
     function show(index) {
+      intro.hidden = true;
+      header.hidden = false;
+      progress.hidden = false;
       steps.forEach(function (step, i) {
         if (!step.hidden && i !== index) { stopMedia(step); }
         step.hidden = i !== index;
@@ -107,7 +121,10 @@
       if (!button || !root.contains(button)) { return; }
       var step = steps[current];
 
-      if (button.dataset.action === 'continue') {
+      if (button.dataset.action === 'start') {
+        answers = {};
+        show(0);
+      } else if (button.dataset.action === 'continue') {
         var question = step.querySelector('.tls-question');
         if (question && question.hidden) {
           stopMedia(step);
@@ -128,6 +145,8 @@
           scrollToTop();
         } else if (current > 0) {
           show(current - 1);
+        } else {
+          showIntro();
         }
       } else if (button.dataset.answer) {
         answers[current] = {
@@ -142,7 +161,7 @@
       }
     });
 
-    show(0);
+    showIntro();
   }
 
   function start() {
