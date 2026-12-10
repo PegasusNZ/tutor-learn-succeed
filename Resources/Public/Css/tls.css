@@ -39,6 +39,9 @@
 .tls-intro-help { color: #444; max-width: 32rem; margin: 0 auto 1.5rem; }
 .tls-intro-start { margin: 0; }
 .tls-button-start { font-size: 1.15em; padding: .85rem 3rem; border-radius: 2rem; box-shadow: 0 2px 6px rgba(47, 111, 143, .35); }
+.tls .tls-align-left { text-align: left; }
+.tls .tls-align-center { text-align: center; }
+.tls .tls-align-right { text-align: right; }
 .tls-list { list-style: none; padding: 0; }
 .tls-list li { padding: .75rem 0; border-bottom: 1px solid #e3e8eb; }
 .tls-list-name { font-weight: 600; font-size: 1.1em; }

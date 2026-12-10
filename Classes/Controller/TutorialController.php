@@ -33,8 +33,29 @@ class TutorialController extends ActionController
         $this->view->assignMultiple([
             'tutorial' => $tutorial,
             'fromList' => $chosen === 0,
+            'heading' => $this->headingSettings(),
         ]);
         return $this->htmlResponse();
+    }
+
+    /**
+     * Takes the content element's own header settings (Type, Alignment and, where the
+     * site package adds it, Header Class) so the tutorial titles follow them.
+     */
+    private function headingSettings(): array
+    {
+        $data = $this->request->getAttribute('currentContentObject')?->data ?? [];
+        $layout = (int)($data['header_layout'] ?? 0);
+        $level = $layout >= 1 && $layout <= 5 ? $layout : 2;
+        $position = (string)($data['header_position'] ?? '');
+        return [
+            // "Hidden" hides the tutorial name; step titles still show.
+            'hideName' => $layout === 100,
+            'level' => $level,
+            'subLevel' => min($level + 1, 6),
+            'align' => in_array($position, ['left', 'center', 'right'], true) ? 'tls-align-' . $position : '',
+            'class' => trim((string)($data['header_class'] ?? '')),
+        ];
     }
 
     public function listAction(): ResponseInterface

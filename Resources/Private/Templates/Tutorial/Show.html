@@ -8,7 +8,7 @@
      data-text-wrong="{f:translate(key: 'end.wrong', extensionName: 'TutorLearnSucceed')}"
      data-text-step="{f:translate(key: 'progress.step', extensionName: 'TutorLearnSucceed')}">
     <header class="tls-header">
-        <h2 class="tls-name">{tutorial.name}</h2>
+        <f:if condition="{heading.hideName}"><f:else><f:render partial="Heading" arguments="{level: heading.level, class: 'tls-name {heading.align} {heading.class}', text: tutorial.name}" /></f:else></f:if>
         <div class="tls-progress" hidden>
             <span class="tls-progress-text"></span>
             <span class="tls-progress-bar"><span></span></span>
@@ -16,8 +16,8 @@
     </header>
 
     <section class="tls-intro">
-        <f:if condition="{tutorial.topic}"><p class="tls-intro-topic">{tutorial.topic}</p></f:if>
-        <h3 class="tls-intro-name">{tutorial.name}</h3>
+        <f:if condition="{tutorial.topic}"><p class="tls-intro-topic {heading.align}">{tutorial.topic}</p></f:if>
+        <f:if condition="{heading.hideName}"><f:else><f:render partial="Heading" arguments="{level: heading.level, class: 'tls-intro-name {heading.align} {heading.class}', text: tutorial.name}" /></f:else></f:if>
         <dl class="tls-facts">
             <f:if condition="{tutorial.durationMinutes}">
                 <div><dt><f:translate key="intro.duration" extensionName="TutorLearnSucceed" /></dt><dd><f:translate key="meta.minutes" arguments="{0: tutorial.durationMinutes}" extensionName="TutorLearnSucceed" /></dd></div>
@@ -56,13 +56,13 @@
                             </f:if>
                         </f:then>
                         <f:else>
-                            <f:render section="TitleDescription" arguments="{lesson: lesson}" />
+                            <f:render section="TitleDescription" arguments="{lesson: lesson, heading: heading}" />
                         </f:else>
                     </f:if>
                 </div>
                 <div class="tls-col tls-col-side">
                     <f:if condition="{hasMedia}">
-                        <f:render section="TitleDescription" arguments="{lesson: lesson}" />
+                        <f:render section="TitleDescription" arguments="{lesson: lesson, heading: heading}" />
                     </f:if>
                     <f:if condition="{lesson.keyPoint}">
                         <p class="tls-keypoint"><strong><f:translate key="step.keyPoint" extensionName="TutorLearnSucceed" /></strong> {lesson.keyPoint}</p>
@@ -79,7 +79,7 @@
             <f:if condition="{lesson.asksQuestion}">
                 <div class="tls-question tls-columns" hidden>
                     <div class="tls-col tls-col-main">
-                        <h3 class="tls-title">{lesson.title}</h3>
+                        <f:render partial="Heading" arguments="{level: heading.subLevel, class: 'tls-title {heading.align}', text: lesson.title}" />
                         <p class="tls-question-text"><f:format.nl2br>{lesson.question}</f:format.nl2br></p>
                     </div>
                     <div class="tls-col tls-col-side">
@@ -98,7 +98,7 @@
     </f:for>
 
     <section class="tls-end" hidden>
-        <h3><f:translate key="end.title" extensionName="TutorLearnSucceed" /></h3>
+        <f:render partial="Heading" arguments="{level: heading.subLevel, class: 'tls-end-title {heading.align}', text: '{f:translate(key: \'end.title\', extensionName: \'TutorLearnSucceed\')}'}" />
         <f:if condition="{tutorial.closingText}">
             <div class="tls-closing"><f:format.html>{tutorial.closingText}</f:format.html></div>
         </f:if>
@@ -117,7 +117,7 @@
 </f:section>
 
 <f:section name="TitleDescription">
-    <h3 class="tls-title">{lesson.title}</h3>
+    <f:render partial="Heading" arguments="{level: heading.subLevel, class: 'tls-title {heading.align}', text: lesson.title}" />
     <f:if condition="{lesson.description}">
         <div class="tls-description"><f:format.html>{lesson.description}</f:format.html></div>
     </f:if>
