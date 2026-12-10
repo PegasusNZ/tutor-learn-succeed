@@ -19,5 +19,19 @@
         "typo3/cms": {
             "extension-key": "tutor_learn_succeed"
         }
-    }
+    },
+    "keywords": [
+        "TYPO3",
+        "extension",
+        "tutorial",
+        "slideshow",
+        "quiz",
+        "learning"
+    ],
+    "authors": [
+        {
+            "name": "Pegasus Media IT",
+            "role": "Developer"
+        }
+    ]
 }

@@ -35,3 +35,10 @@ every tutorial in the tutorials folder.
 
 The slideshow runs in the browser (`Resources/Public/JavaScript/tls.js`), so pages stay cacheable. Scores are not
 saved yet, and the correct answers are in the page's HTML.
+
+## TYPO3 Extension Repository (TER)
+
+`ext_emconf.php` holds the TER metadata (version 1.0.0, TYPO3 13.4-14). The upload zip is the extension's files at the
+top level, named `tutor_learn_succeed_<version>.zip`:
+
+    git archive --format=zip -o tutor_learn_succeed_1.0.0.zip HEAD
