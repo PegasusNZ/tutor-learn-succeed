@@ -43,40 +43,55 @@
 
     <f:for each="{tutorial.lessons}" as="lesson" iteration="i">
         <section class="tls-step" data-step="{i.cycle}" data-correct="{f:if(condition: lesson.asksQuestion, then: lesson.correctAnswer, else: 0)}">
-            <div class="tls-content">
-                <h3 class="tls-title">{lesson.title}</h3>
-                <f:if condition="{lesson.media}">
-                    <div class="tls-media"><f:media file="{lesson.media}" width="800" additionalConfig="{controls: 1}" /></div>
-                </f:if>
-                <f:if condition="{lesson.image}">
-                    <figure class="tls-image"><f:image image="{lesson.image}" maxWidth="900" /></figure>
-                </f:if>
-                <f:if condition="{lesson.description}">
-                    <div class="tls-description"><f:format.html>{lesson.description}</f:format.html></div>
-                </f:if>
-                <f:if condition="{lesson.keyPoint}">
-                    <p class="tls-keypoint"><strong><f:translate key="step.keyPoint" extensionName="TutorLearnSucceed" /></strong> {lesson.keyPoint}</p>
-                </f:if>
-                <f:if condition="{lesson.tip}">
-                    <p class="tls-tip"><strong><f:translate key="step.tip" extensionName="TutorLearnSucceed" /></strong> <f:format.nl2br>{lesson.tip}</f:format.nl2br></p>
-                </f:if>
-                <p class="tls-actions">
-                    <button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button>
-                    <button type="button" class="tls-button" data-action="continue"><f:translate key="step.continue" extensionName="TutorLearnSucceed" /></button>
-                </p>
-            </div>
-            <f:if condition="{lesson.asksQuestion}">
-                <div class="tls-question" hidden>
-                    <h3 class="tls-title">{lesson.title}</h3>
-                    <p class="tls-question-text"><f:format.nl2br>{lesson.question}</f:format.nl2br></p>
-                    <ol class="tls-answers">
-                        <f:for each="{lesson.answers}" as="answer" key="number">
-                            <li><button type="button" class="tls-answer" data-answer="{number}">{answer}</button></li>
-                        </f:for>
-                    </ol>
+            <f:variable name="hasMedia" value="{f:if(condition: '{lesson.media} || {lesson.image}', then: 1, else: 0)}" />
+            <div class="tls-content tls-columns{f:if(condition: hasMedia, then: ' tls-with-media')}">
+                <div class="tls-col tls-col-main">
+                    <f:if condition="{hasMedia}">
+                        <f:then>
+                            <f:if condition="{lesson.media}">
+                                <div class="tls-media"><f:media file="{lesson.media}" width="800" additionalConfig="{controls: 1}" /></div>
+                            </f:if>
+                            <f:if condition="{lesson.image}">
+                                <figure class="tls-image"><f:image image="{lesson.image}" maxWidth="900" /></figure>
+                            </f:if>
+                        </f:then>
+                        <f:else>
+                            <f:render section="TitleDescription" arguments="{lesson: lesson}" />
+                        </f:else>
+                    </f:if>
+                </div>
+                <div class="tls-col tls-col-side">
+                    <f:if condition="{hasMedia}">
+                        <f:render section="TitleDescription" arguments="{lesson: lesson}" />
+                    </f:if>
+                    <f:if condition="{lesson.keyPoint}">
+                        <p class="tls-keypoint"><strong><f:translate key="step.keyPoint" extensionName="TutorLearnSucceed" /></strong> {lesson.keyPoint}</p>
+                    </f:if>
+                    <f:if condition="{lesson.tip}">
+                        <p class="tls-tip"><strong><f:translate key="step.tip" extensionName="TutorLearnSucceed" /></strong> <f:format.nl2br>{lesson.tip}</f:format.nl2br></p>
+                    </f:if>
                     <p class="tls-actions">
                         <button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button>
+                        <button type="button" class="tls-button" data-action="continue"><f:translate key="step.continue" extensionName="TutorLearnSucceed" /></button>
                     </p>
+                </div>
+            </div>
+            <f:if condition="{lesson.asksQuestion}">
+                <div class="tls-question tls-columns" hidden>
+                    <div class="tls-col tls-col-main">
+                        <h3 class="tls-title">{lesson.title}</h3>
+                        <p class="tls-question-text"><f:format.nl2br>{lesson.question}</f:format.nl2br></p>
+                    </div>
+                    <div class="tls-col tls-col-side">
+                        <ol class="tls-answers">
+                            <f:for each="{lesson.answers}" as="answer" key="number">
+                                <li><button type="button" class="tls-answer" data-answer="{number}">{answer}</button></li>
+                            </f:for>
+                        </ol>
+                        <p class="tls-actions">
+                            <button type="button" class="tls-button tls-button-secondary" data-action="back"><f:translate key="step.back" extensionName="TutorLearnSucceed" /></button>
+                        </p>
+                    </div>
                 </div>
             </f:if>
         </section>
@@ -99,5 +114,12 @@
         </p>
     </section>
 </div>
+</f:section>
+
+<f:section name="TitleDescription">
+    <h3 class="tls-title">{lesson.title}</h3>
+    <f:if condition="{lesson.description}">
+        <div class="tls-description"><f:format.html>{lesson.description}</f:format.html></div>
+    </f:if>
 </f:section>
 </html>

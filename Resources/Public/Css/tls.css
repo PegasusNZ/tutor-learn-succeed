@@ -1,4 +1,4 @@
-.tls { --tls-accent: #2f6f8f; --tls-good: #1e7b3a; --tls-bad: #b3261e; max-width: 56rem; }
+.tls { container-type: inline-size; --tls-accent: #2f6f8f; --tls-good: #1e7b3a; --tls-bad: #b3261e; max-width: 72rem; }
 .tls-meta { color: #555; font-size: .9em; display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .25rem 0 1rem; }
 .tls-topic { font-weight: 600; }
 .tls-progress { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; font-size: .9em; }
@@ -42,3 +42,26 @@
 .tls-list { list-style: none; padding: 0; }
 .tls-list li { padding: .75rem 0; border-bottom: 1px solid #e3e8eb; }
 .tls-list-name { font-weight: 600; font-size: 1.1em; }
+
+/* Two columns when the plugin is wide enough (laptops and larger).
+   Left: image or video, otherwise title and description. Right: everything else. */
+@container (min-width: 760px) {
+  .tls-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .tls-with-media { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .tls-columns[hidden] { display: none; }
+  .tls-col-main .tls-media:last-child, .tls-col-main .tls-image:last-child { margin-bottom: 0; }
+  .tls-col-side > :first-child, .tls-col-main > :first-child { margin-top: 0; }
+  .tls-col-side .tls-actions { margin-top: 1.5rem; }
+}
+
+/* Narrow screens: keep the title above the image or video. */
+.tls-with-media { display: flex; flex-direction: column; }
+.tls-with-media .tls-col { display: contents; }
+.tls-with-media .tls-title { order: -1; }
+.tls-with-media[hidden] { display: none; }
+@container (min-width: 760px) {
+  .tls-with-media { display: grid; }
+  .tls-with-media .tls-col { display: block; }
+  .tls-with-media .tls-title { order: 0; }
+  .tls-with-media[hidden] { display: none; }
+}
