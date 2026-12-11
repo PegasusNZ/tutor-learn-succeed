@@ -1,7 +1,7 @@
 # Tutor-learn-succeed
 
 **Extension key:** `tutor_learn_succeed` · **Composer:** `pegasus-media-it/tutor-learn-succeed` ·
-**Version:** 1.0.0 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
+**Version:** 1.1.0 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
 
 Tutor-learn-succeed shows step-by-step tutorials as a slideshow on your website. Each step can show text, an
 image, a video or an audio file, a key point and a tip. A step can also ask a multiple-choice question. At the end
@@ -35,6 +35,15 @@ go through the tutorial again.
 4. **End screen.** The closing text, the score ("You answered 2 of 3 questions correctly") and each question
    marked **Correct** or **Wrong** with the answer given. Below the pass mark the visitor is asked to start again;
    **Start again** goes straight back to step 1.
+
+**Keyboard:** the **spacebar** works like Start and Continue (it does nothing on a question or the end screen,
+so answers are always picked on purpose). If a button, link or video player has focus, the spacebar keeps its
+usual job there. With several tutorials on one page, it acts on the one last used, or the first one in view.
+
+**Audio:** when a step has an audio file, it starts playing as the step opens, and when it finishes the show
+moves on by itself: to the step's question if it has one, otherwise to the next step. Some browsers block audio
+that starts by itself; the visitor then presses play, and the show still moves on when it ends. Videos do not
+advance the show.
 
 On laptops and larger screens each step uses two columns:
 
@@ -81,7 +90,7 @@ vendor/bin/typo3 cache:flush
 
 ### Extension Manager (non-Composer sites)
 
-Upload `tutor_learn_succeed_1.0.0.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
+Upload `tutor_learn_succeed_1.1.0.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
 Repository, then activate it. Run **Admin Tools › Maintenance › Analyze Database Structure** if the tables are not
 created automatically.
 
@@ -249,6 +258,11 @@ it again.
 | Everything shows at once and buttons do nothing | JavaScript is blocked or failed to load; check the browser console for `tls.js`. |
 
 ## Changelog
+
+### 1.1.0 (2026-12-11)
+
+- Spacebar works like Start and Continue.
+- Audio plays when its step opens, and the show moves on when the audio ends.
 
 ### 1.0.0 (2026-12-10)
 

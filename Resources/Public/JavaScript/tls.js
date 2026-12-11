@@ -3,6 +3,8 @@
  * Shows one step at a time; a step with a question shows its answers after Continue.
  * An intro card with the tutorial's details and a Start button comes first.
  * Back returns from a question to its lesson, from a lesson to the previous step, and from step 1 to the intro.
+ * The spacebar works like Start / Continue. Audio on a step plays when the step opens, and the show moves on
+ * (to the step's question, or the next step) when the audio ends.
  * At the end it lists each answer as correct or wrong and, below the target, asks the user to start again.
  */
 (function () {
@@ -70,7 +72,47 @@
       progressText.textContent = format(root.dataset.textStep, [index + 1, steps.length]);
       progressBar.style.width = Math.round(index / steps.length * 100) + '%';
       scrollToTop();
+      playAudio(step);
     }
+
+    function playAudio(step) {
+      var audio = step.querySelector('.tls-media audio');
+      if (!audio) { return; }
+      audio.currentTime = 0;
+      var playing = audio.play();
+      // Browsers may refuse to start audio by themselves; the visitor can still press play.
+      if (playing && playing.catch) { playing.catch(function () {}); }
+    }
+
+    /** Continue: from a lesson to its question, otherwise to the next step. */
+    function advance() {
+      var step = steps[current];
+      var question = step.querySelector('.tls-question');
+      if (question && question.hidden) {
+        stopMedia(step);
+        step.querySelector('.tls-content').hidden = true;
+        question.hidden = false;
+        scrollToTop();
+      } else {
+        next();
+      }
+    }
+
+    /** Where the tutorial is now: 'intro', 'lesson', 'question' or 'end'. */
+    function screen() {
+      if (!intro.hidden) { return 'intro'; }
+      if (!end.hidden) { return 'end'; }
+      var question = steps[current].querySelector('.tls-question');
+      return question && !question.hidden ? 'question' : 'lesson';
+    }
+
+    steps.forEach(function (step, i) {
+      step.querySelectorAll('.tls-media audio').forEach(function (audio) {
+        audio.addEventListener('ended', function () {
+          if (i === current && screen() === 'lesson') { advance(); }
+        });
+      });
+    });
 
     function next() {
       if (current + 1 < steps.length) {
@@ -153,6 +195,7 @@
     root.addEventListener('click', function (event) {
       var button = event.target.closest('button');
       if (!button || !root.contains(button)) { return; }
+      activeRoot = root;
       if (button.dataset.action === 'fullscreen') { toggleFullscreen(); return; }
       var step = steps[current];
 
@@ -160,17 +203,7 @@
         answers = {};
         show(0);
       } else if (button.dataset.action === 'continue') {
-        var question = step.querySelector('.tls-question');
-        if (question && question.hidden) {
-          stopMedia(step);
-          step.querySelector('.tls-content').hidden = true;
-          question.hidden = false;
-          scrollToTop();
-          var first = question.querySelector('.tls-answer');
-          if (first) { first.focus({ preventScroll: true }); }
-        } else {
-          next();
-        }
+        advance();
       } else if (button.dataset.action === 'back') {
         var open = step.querySelector('.tls-question');
         if (open && !open.hidden) {
@@ -196,7 +229,34 @@
       }
     });
 
+    // Spacebar = Start / Continue, for the tutorial the visitor last used (or the one in view).
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== ' ' && event.code !== 'Space') { return; }
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) { return; }
+      // A focused button, field or player keeps its own spacebar behaviour.
+      if (event.target.closest && event.target.closest('button, a, input, textarea, select, video, audio, [contenteditable]')) { return; }
+      if (activeRoot ? activeRoot !== root : firstInView() !== root) { return; }
+      var where = screen();
+      if (where === 'intro') {
+        event.preventDefault();
+        answers = {};
+        show(0);
+      } else if (where === 'lesson') {
+        event.preventDefault();
+        advance();
+      }
+    });
+
     showIntro();
+  }
+
+  var activeRoot = null;
+
+  function firstInView() {
+    return Array.prototype.find.call(document.querySelectorAll('[data-tls]'), function (element) {
+      var box = element.getBoundingClientRect();
+      return box.bottom > 0 && box.top < window.innerHeight;
+    });
   }
 
   function start() {
