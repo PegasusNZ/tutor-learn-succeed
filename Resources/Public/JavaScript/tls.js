@@ -74,6 +74,18 @@
       scrollToTop();
       revealVideo(step);
       playAudio(step);
+      playVideo(step);
+    }
+
+    /** Videos marked "Autoplay" start when their step opens, with sound (TYPO3 itself would mute them). */
+    function playVideo(step) {
+      var holder = step.querySelector('.tls-media[data-autoplay="1"]');
+      var video = holder && holder.querySelector('video');
+      if (!video) { return; }
+      video.muted = false;
+      video.currentTime = 0;
+      var playing = video.play();
+      if (playing && playing.catch) { playing.catch(function () {}); }
     }
 
     /** If a step's video would run off the bottom of the screen, scroll the tutorial to the top. */

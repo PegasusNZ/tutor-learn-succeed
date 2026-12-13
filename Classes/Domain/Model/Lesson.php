@@ -72,6 +72,15 @@ class Lesson extends AbstractEntity
         return str_starts_with($mimeType, 'audio/') ? 'audio' : 'video';
     }
 
+    /**
+     * The "Autoplay" box on the video's file properties. TYPO3 would mute an autoplaying video,
+     * so the slideshow starts it itself, with sound, when the step opens.
+     */
+    public function getMediaAutoplay(): bool
+    {
+        return $this->media !== null && (bool)$this->media->getOriginalResource()->getProperty('autoplay');
+    }
+
     /** Non-empty answers, keyed by their number (1-3). */
     public function getAnswers(): array
     {

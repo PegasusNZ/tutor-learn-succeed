@@ -57,7 +57,7 @@
                     <f:if condition="{hasMedia}">
                         <f:then>
                             <f:if condition="{lesson.media}">
-                                <div class="tls-media"><f:media file="{lesson.media}" width="800" additionalConfig="{controls: 1}" /></div>
+                                <div class="tls-media" data-autoplay="{f:if(condition: lesson.mediaAutoplay, then: 1, else: 0)}"><f:media file="{lesson.media}" width="800" additionalConfig="{controls: 1, autoplay: 0}" /></div>
                             </f:if>
                             <f:if condition="{lesson.image}">
                                 <figure class="tls-image"><f:image image="{lesson.image}" maxWidth="900" /></figure>

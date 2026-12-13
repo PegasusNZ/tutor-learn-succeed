@@ -1,7 +1,7 @@
 # Tutor-learn-succeed
 
 **Extension key:** `tutor_learn_succeed` · **Composer:** `pegasus-media-it/tutor-learn-succeed` ·
-**Version:** 1.2.0 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
+**Version:** 1.2.1 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
 
 Tutor-learn-succeed shows step-by-step tutorials as a slideshow on your website. Each step can show text, an
 image, a video or an audio file, a key point and a tip. A step can also ask a multiple-choice question. At the end
@@ -94,7 +94,7 @@ vendor/bin/typo3 cache:flush
 
 ### Extension Manager (non-Composer sites)
 
-Upload `tutor_learn_succeed_1.2.0.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
+Upload `tutor_learn_succeed_1.2.1.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
 Repository, then activate it. Run **Admin Tools › Maintenance › Analyze Database Structure** if the tables are not
 created automatically.
 
@@ -170,7 +170,7 @@ I hope you enjoy this exercise."*
 | Field | Notes |
 |---|---|
 | Image | One image (jpg, png, gif, webp, svg and other common types). |
-| Video or audio | One file: mp4, webm, ogg/ogv, mp3, m4a or wav, or a **YouTube or Vimeo link** (use *Add media by URL*). A video puts the step in one column with the text below it. |
+| Video or audio | One file: mp4, webm, ogg/ogv, mp3, m4a or wav, or a **YouTube or Vimeo link** (use *Add media by URL*). A video puts the step in one column with the text below it. Tick **Autoplay** in the file's properties to start a video when its step opens; it plays with sound (TYPO3 on its own would mute it). |
 
 If a lesson has both, the video or audio is shown above the image. When the visitor moves to another step, any
 video or audio on the previous step stops.
@@ -262,6 +262,11 @@ it again.
 | Everything shows at once and buttons do nothing | JavaScript is blocked or failed to load; check the browser console for `tls.js`. |
 
 ## Changelog
+
+### 1.2.1 (2026-12-13)
+
+- Videos with *Autoplay* ticked are no longer muted: the slideshow starts them, with sound, when their step
+  opens, instead of all of them starting silently when the page loads.
 
 ### 1.2.0 (2026-12-13)
 
