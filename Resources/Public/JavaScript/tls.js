@@ -72,7 +72,16 @@
       progressText.textContent = format(root.dataset.textStep, [index + 1, steps.length]);
       progressBar.style.width = Math.round(index / steps.length * 100) + '%';
       scrollToTop();
+      revealVideo(step);
       playAudio(step);
+    }
+
+    /** If a step's video would run off the bottom of the screen, scroll the tutorial to the top. */
+    function revealVideo(step) {
+      var video = step.querySelector('.tls-media video, .tls-media iframe');
+      if (video && video.getBoundingClientRect().bottom > window.innerHeight && !isFullscreen()) {
+        root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     function playAudio(step) {

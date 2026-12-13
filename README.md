@@ -1,7 +1,7 @@
 # Tutor-learn-succeed
 
 **Extension key:** `tutor_learn_succeed` · **Composer:** `pegasus-media-it/tutor-learn-succeed` ·
-**Version:** 1.1.0 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
+**Version:** 1.2.0 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
 
 Tutor-learn-succeed shows step-by-step tutorials as a slideshow on your website. Each step can show text, an
 image, a video or an audio file, a key point and a tip. A step can also ask a multiple-choice question. At the end
@@ -49,9 +49,13 @@ On laptops and larger screens each step uses two columns:
 
 | Step has…            | Left column               | Right column                                         |
 |----------------------|---------------------------|------------------------------------------------------|
-| an image or video    | the image or video        | title, description, key point, tip, Back / Continue  |
+| an image or audio    | the image or audio player | title, description, key point, tip, Back / Continue  |
 | no image or video    | title and description     | key point, tip, Back / Continue                      |
 | a question           | title and question        | answers and Back                                     |
+
+**Steps with a video** (an uploaded video, YouTube or Vimeo) always use one column: the title, then the video,
+then the text and buttons below it. The video is centred and limited in height so that it fits on the screen
+with the title above it; if it would run off the bottom, the page scrolls to the tutorial when the step opens.
 
 On phones, and wherever the plugin area is narrower than 760 px, everything is in one column with the title
 first.
@@ -90,7 +94,7 @@ vendor/bin/typo3 cache:flush
 
 ### Extension Manager (non-Composer sites)
 
-Upload `tutor_learn_succeed_1.1.0.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
+Upload `tutor_learn_succeed_1.2.0.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
 Repository, then activate it. Run **Admin Tools › Maintenance › Analyze Database Structure** if the tables are not
 created automatically.
 
@@ -166,7 +170,7 @@ I hope you enjoy this exercise."*
 | Field | Notes |
 |---|---|
 | Image | One image (jpg, png, gif, webp, svg and other common types). |
-| Video or audio | One file: mp4, webm, ogg/ogv, mp3, m4a or wav, or a **YouTube or Vimeo link** (use *Add media by URL*). |
+| Video or audio | One file: mp4, webm, ogg/ogv, mp3, m4a or wav, or a **YouTube or Vimeo link** (use *Add media by URL*). A video puts the step in one column with the text below it. |
 
 If a lesson has both, the video or audio is shown above the image. When the visitor moves to another step, any
 video or audio on the previous step stops.
@@ -258,6 +262,11 @@ it again.
 | Everything shows at once and buttons do nothing | JavaScript is blocked or failed to load; check the browser console for `tls.js`. |
 
 ## Changelog
+
+### 1.2.0 (2026-12-13)
+
+- Steps with a video show the text below the video on large screens too.
+- Videos are centred and sized to fit on the screen (also in full screen and for YouTube/Vimeo).
 
 ### 1.1.0 (2026-12-11)
 

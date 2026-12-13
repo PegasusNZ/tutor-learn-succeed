@@ -62,6 +62,16 @@ class Lesson extends AbstractEntity
         return $this->media;
     }
 
+    /** 'video' (files, YouTube, Vimeo), 'audio', or '' when there is no media. */
+    public function getMediaKind(): string
+    {
+        if ($this->media === null) {
+            return '';
+        }
+        $mimeType = (string)$this->media->getOriginalResource()->getMimeType();
+        return str_starts_with($mimeType, 'audio/') ? 'audio' : 'video';
+    }
+
     /** Non-empty answers, keyed by their number (1-3). */
     public function getAnswers(): array
     {

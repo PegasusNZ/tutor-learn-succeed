@@ -79,3 +79,19 @@ html.tls-noscroll { overflow: hidden; }
   .tls-with-media .tls-title { order: 0; }
   .tls-with-media[hidden] { display: none; }
 }
+
+/* Video steps: one column at every size (title, video, then the text), and the video
+   is kept small enough to fit on the screen together with the title and progress bar. */
+.tls { --tls-video-max-height: calc(100vh - 14rem); }
+@supports (height: 100dvh) { .tls { --tls-video-max-height: calc(100dvh - 14rem); } }
+.tls-is-fullscreen { --tls-video-max-height: calc(100vh - 17rem); }
+.tls-media:has(video) { display: flex; justify-content: center; }
+.tls-media video { max-height: max(12rem, var(--tls-video-max-height)); width: auto; max-width: 100%; margin: 0 auto; background: #000; }
+.tls-media iframe { width: min(100%, calc(max(12rem, var(--tls-video-max-height)) * 16 / 9)); margin: 0 auto; }
+@container (min-width: 760px) {
+  .tls-with-video { display: flex; flex-direction: column; align-items: stretch; }
+  .tls-with-video .tls-col { display: contents; }
+  .tls-with-video .tls-title { order: -1; }
+  .tls-with-video .tls-media { margin-bottom: 1rem; }
+  .tls-with-video .tls-title { margin-bottom: .75rem; }
+}

@@ -52,7 +52,7 @@
     <f:for each="{tutorial.lessons}" as="lesson" iteration="i">
         <section class="tls-step" data-step="{i.cycle}" data-correct="{f:if(condition: lesson.asksQuestion, then: lesson.correctAnswer, else: 0)}">
             <f:variable name="hasMedia" value="{f:if(condition: '{lesson.media} || {lesson.image}', then: 1, else: 0)}" />
-            <div class="tls-content tls-columns{f:if(condition: hasMedia, then: ' tls-with-media')}">
+            <div class="tls-content tls-columns{f:if(condition: hasMedia, then: ' tls-with-media')}{f:if(condition: '{lesson.mediaKind} == \'video\'', then: ' tls-with-video')}">
                 <div class="tls-col tls-col-main">
                     <f:if condition="{hasMedia}">
                         <f:then>
