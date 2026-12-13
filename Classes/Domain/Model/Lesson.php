@@ -81,6 +81,20 @@ class Lesson extends AbstractEntity
         return $this->media !== null && (bool)$this->media->getOriginalResource()->getProperty('autoplay');
     }
 
+    /**
+     * Videos saved by Apple tools are often marked "video/quicktime", even as .mp4. TYPO3 then renders
+     * them as an image, which only Safari shows. The template plays these with its own video tag.
+     */
+    public function getMediaIsQuickTime(): bool
+    {
+        return $this->media !== null && $this->media->getOriginalResource()->getMimeType() === 'video/quicktime';
+    }
+
+    public function getMediaUrl(): string
+    {
+        return $this->media !== null ? (string)$this->media->getOriginalResource()->getPublicUrl() : '';
+    }
+
     /** Non-empty answers, keyed by their number (1-3). */
     public function getAnswers(): array
     {

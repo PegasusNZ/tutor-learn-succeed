@@ -1,7 +1,7 @@
 # Tutor-learn-succeed
 
 **Extension key:** `tutor_learn_succeed` · **Composer:** `pegasus-media-it/tutor-learn-succeed` ·
-**Version:** 1.2.1 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
+**Version:** 1.2.2 · **TYPO3:** 13.4 LTS and 14 · **Licence:** GPL-2.0-or-later
 
 Tutor-learn-succeed shows step-by-step tutorials as a slideshow on your website. Each step can show text, an
 image, a video or an audio file, a key point and a tip. A step can also ask a multiple-choice question. At the end
@@ -94,7 +94,7 @@ vendor/bin/typo3 cache:flush
 
 ### Extension Manager (non-Composer sites)
 
-Upload `tutor_learn_succeed_1.2.1.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
+Upload `tutor_learn_succeed_1.2.2.zip` in **Admin Tools › Extensions**, or install it from the TYPO3 Extension
 Repository, then activate it. Run **Admin Tools › Maintenance › Analyze Database Structure** if the tables are not
 created automatically.
 
@@ -254,6 +254,8 @@ it again.
 
 | Problem | Fix |
 |---|---|
+| A video plays in Safari but not in Firefox or Chrome | The file is a QuickTime file (common from Macs and iPhones). Since 1.2.2 the slideshow plays these as MP4 anyway; for best results, export it as MP4 (H.264 + AAC), e.g. `ffmpeg -i in.mp4 -c copy -movflags +faststart out.mp4`. |
+| A large video takes long to start | Compress it, e.g. `ffmpeg -i in.mp4 -c:v libx264 -crf 24 -preset veryfast -c:a aac -b:a 128k -movflags +faststart out.mp4`. |
 | *"Content Element … has no rendering definition"* | The TypoScript is not included, or (with a template record) Fluid Content Elements is not included before it. See [Include the TypoScript](#1-include-the-typoscript). |
 | The tutorial list is empty | Set the tutorials folder ([step 3](#3-set-the-tutorials-folder)), and check the tutorials are not hidden. |
 | Steps or Questions show 0 | Save the tutorial once; the counts are updated on save. |
@@ -262,6 +264,11 @@ it again.
 | Everything shows at once and buttons do nothing | JavaScript is blocked or failed to load; check the browser console for `tls.js`. |
 
 ## Changelog
+
+### 1.2.2 (2026-12-13)
+
+- Videos saved as QuickTime (often the case from Macs and iPhones, even with an .mp4 name) now play in
+  Firefox and Chrome too. TYPO3 showed them as an image, which only Safari could play.
 
 ### 1.2.1 (2026-12-13)
 
